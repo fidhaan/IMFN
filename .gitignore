@@ -1,0 +1,76 @@
+# ----------------------------------------------------------------------
+# 1. Dependency/Package Directories
+# ----------------------------------------------------------------------
+# Node.js
+/node_modules
+/npm-debug.log*
+/yarn-debug.log*
+/yarn-error.log*
+
+# Python
+/__pycache__/
+*.py[cod]
+*.egg
+*.egg-info/
+/venv/
+/env/
+
+# Ruby
+/vendor/bundle
+
+# PHP (Composer)
+/vendor/
+
+# ----------------------------------------------------------------------
+# 2. Build / Output Directories
+# ----------------------------------------------------------------------
+/dist/
+/build/
+/target/      # Common for Java/Maven/Gradle
+/out/         # Common for many compiled projects
+/coverage/    # Test coverage reports
+
+# ----------------------------------------------------------------------
+# 3. Environment and Secrets
+# ----------------------------------------------------------------------
+# Environment variables (contains sensitive data)
+.env
+.env.local
+.env.*.local
+secrets.json
+config.json
+
+# ----------------------------------------------------------------------
+# 4. IDE and Editor Files
+# ----------------------------------------------------------------------
+# VS Code
+.vscode/
+# Only ignore the workspace, keep settings if they are shared config
+# !.vscode/settings.json 
+
+# IntelliJ / JetBrains IDEs
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Eclipse
+.settings/
+.project
+.classpath
+/bin/
+
+# Vim/Nano/Text Editor temporary files
+*~
+*.swp
+.DS_Store?
+
+# ----------------------------------------------------------------------
+# 5. OS/System Generated Files
+# ----------------------------------------------------------------------
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+ehthumbs.db
