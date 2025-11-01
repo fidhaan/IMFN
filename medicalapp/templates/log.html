@@ -1,0 +1,23 @@
+<html>
+<head>
+    <title>Login Form</title>
+</head>
+<body bgcolor="lime">
+    <center><br><br><br><br><br><br><br><br>
+    <h1>Login</h1>
+    <form method="post">
+    {% csrf_token %}
+    {{ loginform.as_p }}
+    <br><br>
+    <br>
+    <button type="submit">Submit</button>
+    </form>   
+    {% if messages %}
+        <ul>
+        {% for message in messages %}
+            <li>{{ message }}</li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+</body>
+</html>

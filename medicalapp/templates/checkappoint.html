@@ -1,0 +1,55 @@
+{% extends 'docheader.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>Doctor Appointments View</title>
+</head>
+<body>
+    <center>
+<h2><u>Your Appointments</u></h2>
+{% if appointment_details %}
+</center><br><br><br>
+<p>Appointments found: {{ appointment_details|length }}</p>
+<center><table class="table table-striped">
+<tr>
+<th>Date</th>
+<th>Time</th>
+<th>Patient Name</th>
+<th>Contact</th>
+<th>Status</th>
+<th>X-ray</th>
+<th>Prescription</th>
+<th>Contact</th>
+<th>Join</th>
+</tr>
+{% for details in appointment_details %}
+<tr>
+<td>{{ details.date }}</td>
+<td>{{ details.time }}</td>
+<td>{{ details.user_id.name }}</td>
+<td>{{ details.user_id.contact }}</td>
+{% if details.appocancel == 1 %}
+<td>Cancelled</td>
+<td>-- --</td>
+<td>Appointment cancelled</td>
+<td>Appointment cancelled</td>
+<td>-- --</td>
+{% else %}
+<td>Active</td>
+<td><a class="btn btn-success" href="{% url 'xviewfn' details.user_id.id %}">View Xray</a></td>
+<td><a class="btn btn-primary" href="addprescription/{{details.id}}/">Add Prescription</a></td>
+<td><a class="btn btn-success" href="videocall/{{details.id}}/">Call now</a></td>
+<td><a class="btn btn-primary" href="{{details.link}}">Join</a></td>
+{% endif %}
+</tr>
+
+{% endfor %}
+</table><br><br><br><br><br><br><br><br><br><br><br><br><br>
+{% else %}
+<p>No appointments found.</p>
+{% endif %}
+</center>
+</body>
+</html>
+{% endblock %}

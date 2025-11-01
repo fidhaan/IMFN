@@ -1,0 +1,15 @@
+<html>
+    <head>Profile</head>
+    <title>Profile</title>
+    <body>
+<center><br><br><br><br><br><br><br>
+    <form method="post">
+           
+        {% csrf_token %}
+        {{ form.as_p }}
+        {{ loginform.as_p }}
+    <button type="submit">Update</button>
+    </form>
+</center>
+</body>
+</html>

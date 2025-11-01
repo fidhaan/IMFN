@@ -1,0 +1,58 @@
+{% extends 'hosheader.html' %}
+{% block content %}<html>
+<title>Hospital Search</title>
+<body bgcolor="white">
+<center>
+<br><br><br><br><br><br><br>
+<font size="25">
+    <u>Search</u>
+</font>
+<br><br>
+<form method="get">
+{% csrf_token %}
+{{ form.as_p }}
+<br>
+<button style="width: 100px; height: 25px;" type="submit">
+    <font size="3">Search</font>
+</button>
+<br><br><br>
+</form>
+<br>
+{% if results %}
+<h2>Search Results:</h2><br><br>
+</center>
+<table class="table table-striped">
+    <tr align="center">
+        <th>Hospital Name</th>
+        <th>Address</th>
+        <th>District</th>
+        <th>City</th>
+        <th>Contact</th>
+        <th>Doctors</th>
+    </tr>
+{% for hospital in results %}
+<tr align="center">
+<td>{{ hospital.name }}</td>
+<td>{{ hospital.address }}</td>
+<td>{{ hospital.district }}</td>
+<td>{{ hospital.city }}</td>
+<td>{{ hospital.contact }}</td>
+<td><a class="btn btn-success" href="{% url 'initiate_transfer' patient_id=user.id from_hospital_id=curhos.id to_hospital_id=hospital.id %}">Select</a></td>
+</tr>
+{% endfor %}
+</table><br><br>
+<center>
+{% elif form.is_bound and not results %}
+<p><font size="6"><br><br><br><br><br>No results found.</font></p><br><br>
+{% endif %}
+</center>
+</body>
+</html>
+<style>
+input
+{
+width:260px;
+height: 25px;
+}
+</style>
+{% endblock %}

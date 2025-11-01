@@ -1,0 +1,22 @@
+{% extends 'userheader.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Record Upload</title>
+</head>
+<body><center>
+    <br><br><br><br><h2>Upload:</h2><br>&nbsp;&nbsp;&nbsp;&nbsp;
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}    
+        {{ form.as_p }}
+        <br><button class="btn btn-success" type="submit">submit</button>  
+    </form>
+    {% if predicted_disease %}
+    <p>Predicted Disease: {{ predicted_disease }}</p>
+{% endif %}<br><br>
+    <br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+</center>
+</body>
+</html>
+{% endblock %}

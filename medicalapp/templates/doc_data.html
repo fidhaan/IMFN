@@ -1,0 +1,40 @@
+{% extends 'userheader.html' %}
+{% block content %}
+<html>
+<title>Doctors</title>
+<body bgcolor="#FFA85B">
+<center>
+<br><br>
+<h2>Doctors at &nbsp;<u>{{ hospital.name }}</u></h2>
+<br><br>
+{% if doctors %}
+
+<table class="table table-striped" style="text-align: center;">
+    <tr>
+        <th>Name</th>
+        <th>Specialization</th>
+        <th>Fee</th>
+        <th>Appointment</th>
+    </tr>
+{% for doctor in doctors %}
+<tr>
+    <td>{{ doctor.name }}</td>
+    <td>{{ doctor.specialization }}</td>
+    <td>{{ doctor.fee }}</td>
+    <td><a class="btn btn-success" href="{% url 'appointmentfn' doctor.id %}">Make an appoinment</a></td>
+</tr>
+{% endfor %}
+</table>
+
+{% else %}
+<p>No doctors found at this hospital.</p><br><br><br><br><br><br><br><br>
+{% endif %}
+<br><br><br><br><br>
+<br><br><br>
+<br><br><br>
+<br><br>
+<br><br>
+</center>
+</body>
+</html>
+{% endblock %}

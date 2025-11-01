@@ -1,0 +1,18 @@
+{% extends 'docheader.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Record View</title>
+</head>
+<body>
+    <center><br><br><br><br><br>
+    <h1>Record: {{ record.file.name }}</h1><br>
+    <p>Date: {{ record.current_date }}</p>
+    <p>Patient MR Number: {{ record.MRnumber }}</p>
+    <p>Doctor: {{ record.docid.name }}</p>
+    <br><a class="btn btn-primary" href="{{record.file.url}}" target="_blank" download="">View File</a> </center>  
+    <br><br><br><br><br><br><br><br><br><br><br><br>
+</body>
+</html>
+{% endblock %}

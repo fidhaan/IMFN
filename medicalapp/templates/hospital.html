@@ -1,0 +1,912 @@
+{% load static %}
+<!doctype html>
+<html class="no-js" lang="zxx">
+    
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>IMFN</title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- <link rel="manifest" href="site.webmanifest"> -->
+    <link rel="shortcut icon" type="image/x-icon" href="{% static 'User/img/IMFN Logo.png' %}">
+    <!-- Place favicon.ico in the root directory -->
+
+    <!-- CSS here -->
+    <link rel="stylesheet" href="{% static 'User/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'User/css/owl.carousel.min.css' %}">
+    <link rel="stylesheet" href="{% static 'User/css/magnific-popup.css' %}">
+    <link rel="stylesheet" href="{% static 'User/css/font-awesome.min.css' %}">
+    <link rel="stylesheet" href="{% static 'User/css/themify-icons.css' %}">
+    <link rel="stylesheet" href="{% static 'User/css/nice-select.css' %}">
+    <link rel="stylesheet" href="{% static 'User/css/flaticon.css' %}">
+    <link rel="stylesheet" href="{% static 'User/css/gijgo.css' %}">
+    <link rel="stylesheet" href="{% static 'User/css/animate.css' %}">
+    <link rel="stylesheet" href="{% static 'User/css/slicknav.css' %}">
+    <link rel="stylesheet" href="{% static 'User/css/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'User/css/responsive.css' %}">
+</head>
+<body>
+    <div class="notification-box">
+        {% if available_ambulances %}
+            <div class="alert alert-success" role="alert">
+                <button type="button" class="close-button" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <i class="fas fa-ambulance"></i> <strong>{{ available_ambulances.count }} Ambulance(s) Available</strong>
+            </div>
+            <ul class="ambulance-list">
+                {% for ambulance in available_ambulances %}
+                    <li>
+                        <i class="fas fa-info-circle"></i>
+                        <span>
+                            <strong>Vehicle No:</strong> {{ ambulance.vehicleno }},<br>
+                            <strong>Driver Name:</strong> {{ ambulance.driver_name }},
+                            <strong>Contact:</strong> <a href="tel:{{ ambulance.contact }}">{{ ambulance.contact }}</a>
+                        </span>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <div class="alert alert-warning" role="alert">
+                <button type="button" class="close-button" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <i class="fas fa-exclamation-triangle"></i> <strong>No Ambulances Available</strong>
+            </div>
+        {% endif %}
+    </div>
+    
+    <style>
+        .notification-box {
+            position: fixed; /* Or absolute, depending on your layout */
+            top: 20px; /* Adjust as needed */
+            right: 20px; /* Adjust as needed */
+            z-index: 1000; /* Ensure it's on top of other elements */
+            width: 300px; /* Adjust width as needed */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+    
+        .alert {
+            padding: 15px;
+            margin-bottom: 0;
+            border-radius: 8px 8px 0 0;
+            display: flex;
+            align-items: center;
+            position: relative; /* To position the close button */
+        }
+    
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border-left: 5px solid #28a745;
+        }
+    
+        .alert-warning {
+            background-color: #fff3cd;
+            color: #85640a;
+            border-left: 5px solid #ffc107;
+        }
+    
+        .alert i {
+            margin-right: 10px;
+        }
+    
+        .ambulance-list {
+            list-style: none;
+            padding: 10px 15px;
+            margin: 0;
+            background-color: #f8f9fa;
+            border-radius: 0 0 8px 8px;
+        }
+    
+        .ambulance-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+    
+        .ambulance-list li:last-child {
+            border-bottom: none;
+        }
+    
+        .ambulance-list li i {
+            margin-right: 8px;
+            color: #007bff; /* Example icon color */
+        }
+    
+        .ambulance-list li span {
+            flex-grow: 1;
+        }
+    
+        .ambulance-list strong {
+            font-weight: bold;
+        }
+    
+        .ambulance-list a {
+            color: #007bff;
+            text-decoration: none;
+        }
+    
+        .ambulance-list a:hover {
+            text-decoration: underline;
+        }
+    
+        .close-button {
+            position: absolute;
+            top: 5px;
+            right: 10px;
+            padding: 0;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 1.5em;
+            line-height: 1;
+            color: inherit; /* Inherit text color from the alert */
+            opacity: 0.7;
+        }
+    
+        .close-button:hover {
+            opacity: 1;
+        }
+    </style>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const closeButtons = document.querySelectorAll('.close-button');
+            closeButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const notificationBox = this.closest('.notification-box');
+                    if (notificationBox) {
+                        notificationBox.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+
+    <!--[if lte IE 9]>
+            <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.</p>
+        <![endif]-->
+
+    <!-- header-start -->
+    <header>
+        <div class="header-area ">
+            <div class="header-top_area" style="background-color: rgb(19, 190, 3);">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-xl-6 col-md-6 ">
+                            <div class="social_media_links">
+                                <a href="#">
+                                    <i class="fa fa-instagram" style="color: white"></i>
+                                </a>
+                                <a href="#">
+                                    <i class="fa fa-facebook" style="color: white"></i>
+                                </a>
+                                <a href="#">
+                                    <i class="fa fa-twitter" style="color: white"></i>
+                                </a>
+                                <a href="#">
+                                    <i class="fa fa-snapchat" style="color: white"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-xl-6 col-md-6">
+                            <div class="short_contact_list">
+                                <ul>
+                                    <li><a href="#" style="color: white"> <i class="fa fa-envelope" style="color: white"></i>medfacilitiesnet@imfn.com</a></li>
+                                    <li><a href="#" style="color: white"> <i class="fa fa-phone" style="color: white"></i>111-222-333</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="sticky-header" class="main-header-area" style="height: 110px;">
+                <div class="container">
+                    
+                    <div class="col-xl-3 col-lg-2">
+                            <div class="logo" style="position: absolute; top: -18px; left: 10px;">
+                                <a href="{% url 'hospitalm' %}">
+                                    <img src="{% static 'User/img/IMFN Logo.png' %}" height="108" width="250">
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-xl-6 col-lg-7">
+                            <div class="main-menu  d-none d-lg-block">
+                                <nav style="position: absolute; top: 17px; left: 300px;">
+                                    <ul id="navigation" style="width: 100%; display: flex; list-style: none; padding: 0; margin: 0;">
+                                        <li><a class="active" href="{% url 'hospitalm' %}">Home</a></li>
+                                        <li><a href="#" style="display: flex; align-items: center; justify-content: center;">Transfer<i class="ti-angle-down"></i></a>
+                                            <ul class="submenu">
+                                                <li><a href="{% url 'shieldfn' %}">Shelter Transfer</a></li>
+                                                <li><a href="{% url 'sheildhisfn' %}">Shelter Transfer History</a></li>
+                                                <li><a href="{% url 'transhisfn' %}">Transfered History</a></li>
+                                            </ul>
+                                        </li>
+                                        <li><a href="#" style="display: flex; align-items: center; justify-content: center;">Patients<i class="ti-angle-down"></i></a>
+                                            <ul class="submenu">
+                                                <li><a href="{% url 'pathosfn' %}">Patient-Data</a></li>
+                                                <li><a href="{% url 'transfn' %}">New Patients</a></li>
+                                            </ul>
+                                        </li>
+                                        <li><a href="{% url 'ambulistfn' %}">Ambulance&nbsp;List</a></li>
+                                        <li><a href="{% url 'hospitalprofilefn' %}">Profile</a></li>
+                                        <li><a href="#" style="display: flex; align-items: center; justify-content: center;">Registration<i class="ti-angle-down"></i></a>
+                                            <ul class="submenu">
+                                                <li><a href="{% url 'amburegfn' %}">Ambulance</a></li>
+                                                <li><a href="{% url 'docregfn' %}">Doctor</a></li>
+                                            </ul>
+                                        </li>
+                                        
+                                    </ul>
+                                </nav>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-lg-3 d-none d-lg-block" style="text-align: right; position: sticky; top: 17px; left: 1150px;">
+                            <div class="Appointment" style="text-align: right;">
+                                <div class="book_btn d-none d-lg-block" style="text-align: right;">
+                                    <a style="text-align: right; border-color: rgb(19, 190, 3); color: white; background-color: rgb(19, 190, 3); transition: background-color 0.3s ease, -webkit-text-stroke-color 0.1s ease; padding: 10px 20px;" href="{% url 'search_user_data' %}" 
+                                       onmouseover="this.style.backgroundColor='rgb(225, 225, 225)'; this.style.color='rgb(19, 190, 3)'; this.style.webkitTextStroke = '0px green';"
+                                       onmouseout="this.style.backgroundColor='rgb(19, 190, 3)'; this.style.color='white'; this.style.webkitTextStroke = '0px black';">Transfer</a>
+                                </div>
+                                <div class="book_btn d-none d-lg-block" style="text-align: right;">
+                                    <a style="text-align: right; border-color: rgb(19, 190, 3); color: white; background-color: rgb(19, 190, 3); transition: background-color 0.3s ease, -webkit-text-stroke-color 0.1s ease; padding: 10px 20px;" href="{% url 'logoutfn' %}" 
+                                       onmouseover="this.style.backgroundColor='rgb(225, 225, 225)'; this.style.color='rgb(19, 190, 3)'; this.style.webkitTextStroke = '0px green';"
+                                       onmouseout="this.style.backgroundColor='rgb(19, 190, 3)'; this.style.color='white'; this.style.webkitTextStroke = '0px black';">Logout</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="mobile_menu d-block d-lg-none"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+    <!-- header-end -->
+
+    <!-- slider_area_start -->
+    <div class="slider_area">
+        <div class="slider_active owl-carousel">
+            <div class="single_slider  d-flex align-items-center slider_bg_2">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-xl-12">
+                            <div class="slider_text ">
+                                <h3> <span>Game Over, Illness</span> <br>
+                                    <font color="green">We're </font>Here<font color="green"> to Help<br>You Win</font>. </h3>
+                                <p>In healthcare sector, service excellence is the facility of <br> the hospital as
+                                    healthcare service provider to consistently.</p>
+                                <a href="#" class="boxed-btn3">Learn More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="single_slider  d-flex align-items-center slider_bg_1">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-xl-12">
+                            <div class="slider_text ">
+                                <h3> <span>Defeat Cancer</span> <br>
+                                    <font style=" color: rgb(255, 255, 255);">JOIN</font><font color="green"> With </font>OUR<br><font color="green">Journey</font> </h3>
+                                <p>In healthcare sector, service excellence is the facility of <br> the hospital as
+                                    healthcare service provider to consistently.</p>
+                                <a href="#" class="boxed-btn3">Learn More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- slider_area_end -->
+
+    <!-- service_area_start -->
+    <div class="service_area">
+        <div class="container p-0">
+            <div class="row no-gutters">
+                <div class="col-xl-4 col-md-4">
+                    <div class="single_service">
+                        <div class="icon">
+                            <i class="flaticon-electrocardiogram"></i>
+                        </div>
+                        <h3>Hospitality</h3>
+                        <p>Clinical excellence must be the priority for any health care service provider.</p>
+                        <a href="#" class="boxed-btn3-white">Learn More</a>
+                    </div>
+                </div>
+                <div class="col-xl-4 col-md-4">
+                    <div class="single_service">
+                        <div class="icon">
+                            <i class="flaticon-emergency-call"></i>
+                        </div>
+                        <h3>Community Support</h3>
+                        <p>Clinical excellence must be the priority for any health care service provider.</p>
+                        <a href="#" class="boxed-btn3-white">+111 222 333</a>
+                    </div>
+                </div>
+                <div class="col-xl-4 col-md-4">
+                    <div class="single_service">
+                        <div class="icon">
+                            <i class="flaticon-first-aid-kit"></i>
+                        </div>
+                        <h3>Chamber Service</h3>
+                        <p>Clinical excellence must be the priority for any health care service provider.</p>
+                        <a href="" class="boxed-btn3-white">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- service_area_end -->
+
+    <!-- welcome_docmed_area_start -->
+    <div class="welcome_docmed_area">
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-6 col-lg-6">
+                    <div class="welcome_thumb">
+                        <div class="thumb_1">
+                            <img src="{% static 'User/img/about/1.png' %}" alt="">
+                        </div>
+                        <div class="thumb_2">
+                            <img src="{% static 'User/img/about/2.png' %}" alt="">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-6 col-lg-6">
+                    <div class="welcome_docmed_info">
+                        <h2 style="margin-left: -10px;">Welcome to <span style="color: black; font-weight: bold;">Integrated Medical Facilities Network</span></h2>
+                        <h3>Your Health Is Our<br>
+                                <u style="color: black;">Respon</u>sibility</h3>
+                        <p><br>&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbspEsteem spirit temper too say adieus who direct esteem.
+                                It esteems luckily or picture placing drawing. Apartments frequently or motionless on reasonable projecting expression.</p>
+                        <ul>
+                            <li> <i class="flaticon-right"></i>Apartments frequently or motionless. </li>
+                            <li> <i class="flaticon-right"></i>But pain is a burden in reproach in pleasure.</li>
+                            <li> <i class="flaticon-right"></i>He despises pleasure because it is pleasure.</li>
+                        </ul>
+                        <a href="#" class="boxed-btn3-white-2">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- welcome_docmed_area_end -->
+
+    <!-- offers_area_start -->
+    <div class="our_department_area">
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="section_title text-center mb-55">
+                        <h3>Our Departments</h3>
+                        <p>Everything is in here.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xl-4 col-md-6 col-lg-4">
+                    <div class="single_department">
+                        <div class="department_thumb">
+                            <img src="{% static 'User/img/department/1.png' %}" alt="">
+                        </div>
+                        <div class="department_content">
+                            <h3><a href="#">Eye Care</a></h3>
+                            <p>Eye Donation, Great Donation.</p>
+                            <a href="#" class="learn_more">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-4 col-md-6 col-lg-4">
+                    <div class="single_department">
+                        <div class="department_thumb">
+                            <img src="{% static 'User/img/department/2.png'%}" alt="">
+                        </div>
+                        <div class="department_content">
+                            <h3><a href="#">Physical Therapy</a></h3>
+                            <p>Esteem spirit temper too say adieus who direct esteem.</p>
+                            <a href="#" class="learn_more">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-4 col-md-6 col-lg-4">
+                    <div class="single_department">
+                        <div class="department_thumb">
+                            <img src="{% static 'User/img/department/3.png' %}" alt="">
+                        </div>
+                        <div class="department_content">
+                            <h3><a href="#">Dental Care</a></h3>
+                            <p>Does your toothpaste has salt?</p>
+                            <a href="#" class="learn_more">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-4 col-md-6 col-lg-4">
+                    <div class="single_department">
+                        <div class="department_thumb">
+                            <img src="{% static 'User/img/department/4.png' %}" alt="">
+                        </div>
+                        <div class="department_content">
+                            <h3><a href="#">Diagnostic Test</a></h3>
+                            <p>Esteem spirit temper too say adieus who direct esteem.</p>
+                            <a href="#" class="learn_more">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-4 col-md-6 col-lg-4">
+                    <div class="single_department">
+                        <div class="department_thumb">
+                            <img src="{% static 'User/img/department/5.png' %}" alt="">
+                        </div>
+                        <div class="department_content">
+                            <h3><a href="#">Skin Surgery</a></h3>
+                            <p>Plastic Surgery.</p>
+                            <a href="#" class="learn_more">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-4 col-md-6 col-lg-4">
+                    <div class="single_department">
+                        <div class="department_thumb">
+                            <img src="{% static 'User/img/department/6.png' %}" alt="">
+                        </div>
+                        <div class="department_content">
+                            <h3><a href="#">Surgery Service</a></h3>
+                            <p>Operation</p>
+                            <a href="#" class="learn_more">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- offers_area_end -->
+
+    <!-- testmonial_area_start -->
+    <div class="testmonial_area">
+        <div class="testmonial_active owl-carousel">
+            <div class="single-testmonial testmonial_bg_1 overlay2">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-xl-10 offset-xl-1">
+                            <div class="testmonial_info text-center">
+                                <div class="quote">
+                                    <i class="flaticon-straight-quotes"></i>
+                                </div>
+                                <p>” The aim of medicine is to prevent disease and prolong life; <br>the ideal of medicine is to eliminate the need of a physician. ”
+                                    <br>
+                                     </p>
+                                <div class="testmonial_author">
+                                    <h4><a href="https://en.wikipedia.org/wiki/William_James_Mayo">William J. Mayo</a></h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="single-testmonial testmonial_bg_2 overlay2">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-xl-10 offset-xl-1">
+                            <div class="testmonial_info text-center">
+                                <div class="quote">
+                                    <i class="flaticon-straight-quotes"></i>
+                                </div>
+                                <p>” The aim of medicine is to prevent disease and prolong life;<br> the ideal of medicine is to eliminate the need of a physician. ”
+                                    <br>
+                                     </p>
+                                <div class="testmonial_author">
+                                    <h4><a href="https://en.wikipedia.org/wiki/William_James_Mayo">William J. Mayo</a></h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+    <!-- testmonial_area_end -->
+
+    <!-- business_expert_area_start  -->
+    <div class="business_expert_area">
+        <div class="business_tabs_area">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-12">
+                        <ul class="nav" id="myTab" role="tablist">
+                            <li class="nav-item">
+                                <a class="nav-link active" id="home-tab" data-toggle="tab" href="#home" role="tab" aria-controls="home"
+                            aria-selected="true">Excellent Services</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" id="profile-tab" data-toggle="tab" href="#profile" role="tab" aria-controls="profile"
+                            aria-selected="false">Qualified Doctors</a>
+                            </li>
+
+
+                            <li class="nav-item">
+                                <a class="nav-link" id="contact-tab" data-toggle="tab" href="#contact" role="tab" aria-controls="contact"
+                            aria-selected="false">Emergency Departments</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="container">
+            <div class="border_bottom">
+                    <div class="tab-content" id="myTabContent">
+                            <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
+                                
+                                    <div class="row align-items-center">
+                                            <div class="col-xl-6 col-md-6">
+                                                <div class="business_info">
+                                                    <div class="icon">
+                                                        <i class="flaticon-first-aid-kit"></i>
+                                                    </div>
+                                                    <h3>Leading edge care for Your family</h3>
+                                                    <p>We understand that family health is the cornerstone of a thriving community. We're dedicated to providing comprehensive, compassionate care that addresses the unique needs of every family member, from newborns to grandparents. Our team of experienced physicians and specialists works collaboratively to ensure seamless, coordinated care, focusing on preventative wellness and proactive management of health concerns. We believe in building lasting relationships with our patients, empowering them with the knowledge and resources to make informed decisions for a healthier, happier family.
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <div class="col-xl-6 col-md-6">
+                                                <div class="business_thumb">
+                                                    <img src="{% static 'User/img/about/business.png' %}" alt="">
+                                                </div>
+                                            </div>
+                                        </div>
+                            </div>
+                            <div class="tab-pane fade" id="profile" role="tabpanel" aria-labelledby="profile-tab">
+                                    <div class="row align-items-center">
+                                            <div class="col-xl-6 col-md-6">
+                                                <div class="business_info">
+                                                    <div class="icon">
+                                                        <i class="flaticon-first-aid-kit"></i>
+                                                    </div>
+                                                    <h3>Super Heroes</h3>
+                                                    <p>We're immensely proud of our team of physicians. Each doctor brings not only exceptional medical expertise but also a compassionate approach to patient care. They're dedicated to staying at the forefront of medical advancements, ensuring our patients receive the most effective and personalized treatments. Their commitment to collaboration and their unwavering focus on patient well-being are the cornerstones of our hospital's success.
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <div class="col-xl-6 col-md-6">
+                                                <div class="business_thumb">
+                                                    <img src="{% static 'User/img/experts/7.jpg' %}" alt="">
+                                                </div>
+                                            </div>
+                                        </div>
+                            </div>
+                            <div class="tab-pane fade" id="contact" role="tabpanel" aria-labelledby="contact-tab">
+                                    <div class="row align-items-center">
+                                            <div class="col-xl-6 col-md-6">
+                                                <div class="business_info">
+                                                    <div class="icon">
+                                                        <i class="flaticon-first-aid-kit"></i>
+                                                    </div>
+                                                    <h3>Everything Is Fine Here !</h3>
+                                                    <p>We're committed to providing exceptional care through state-of-the-art facilities. Our modern operating theaters, advanced imaging suites, and comfortable patient rooms are designed with your well-being in mind. Coupled with our dedicated team of medical professionals, we strive to create a healing environment where cutting-edge technology and compassionate care converge, ensuring the best possible outcomes for every patient.
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <div class="col-xl-6 col-md-6">
+                                                <div class="business_thumb">
+                                                    <img src="{% static 'User/img/ward.jpg' %}" alt="">
+                                                </div>
+                                            </div>
+                                        </div>
+                            </div>
+                          </div>
+            </div>
+        </div>
+    </div>
+    <!-- business_expert_area_end  -->
+
+
+    <!-- expert_doctors_area_start -->
+    <div class="expert_doctors_area">
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="doctors_title mb-55">
+                        <h3>Expert Doctors</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="expert_active owl-carousel">
+                        <div class="single_expert">
+                            <div class="expert_thumb">
+                                <img src="{% static 'User/img/experts/1.png' %}" alt="">
+                            </div>
+                            <div class="experts_name text-center">
+                                <h3>Malik</h3>
+                                <span>Neurologist</span>
+                            </div>
+                        </div>
+                        <div class="single_expert">
+                            <div class="expert_thumb">
+                                <img src="{% static 'User/img/experts/2.png' %}" alt="">
+                            </div>
+                            <div class="experts_name text-center">
+                                <h3>Pushpa Raj</h3>
+                                <span>Pediatrician</span>
+                            </div>
+                        </div>
+                        <div class="single_expert">
+                            <div class="expert_thumb">
+                                <img src="{% static 'User/img/experts/3.png' %}" alt="">
+                            </div>
+                            <div class="experts_name text-center">
+                                <h3>Marmaani</h3>
+                                <span>Ayurveda</span>
+                            </div>
+                        </div>
+                        <div class="single_expert">
+                            <div class="expert_thumb">
+                                <img src="{% static 'User/img/experts/4.png' %}" alt="">
+                            </div>
+                            <div class="experts_name text-center">
+                                <h3>Triple H</h3>
+                                <span>Bone Specialist</span>
+                            </div>
+                        </div>
+                        <div class="single_expert">
+                            <div class="expert_thumb">
+                                <img src="{% static 'User/img/experts/2.png' %}" alt="">
+                            </div>
+                            <div class="experts_name text-center">
+                                <h3>Empuraan</h3>
+                                <span>Mentalist</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- expert_doctors_area_end -->
+
+    <!-- Emergency_contact start -->
+    <div class="Emergency_contact">
+        <div class="conatiner-fluid p-0">
+            <div class="row no-gutters">
+                <div class="col-xl-6">
+                    <div class="single_emergency d-flex align-items-center justify-content-center emergency_bg_1 overlay_skyblue">
+                        <div class="info">
+                            <h3>Community Support</h3>
+                            <p>Don't look anywhere, come to us.</p>
+                        </div>
+                        <div class="info_button">
+                            <a href="#" class="boxed-btn3-white">+111 222 333</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-6">
+                    <div class="single_emergency d-flex align-items-center justify-content-center emergency_bg_2 overlay_skyblue">
+                        <div class="info">
+                            <h3>Ask</h3>
+                            <p>All your diseases will go, after seeing our doctors.</p>
+                        </div>
+                        <div class="info_button">
+                            <a href="" class="boxed-btn3-white">Ask</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Emergency_contact end -->
+
+<!-- footer start -->
+    <footer class="footer">
+            <div class="footer_top">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-xl-4 col-md-6 col-lg-4">
+                            <div class="footer_widget">
+                                <div class="footer_logo">
+                                    <a href="{% url 'hospitalm' %}">
+                                        <img src="{% static 'User/img/IMFN Logo.png' %}" alt="">
+                                    </a>
+                                </div>
+                                
+                                <p>
+                                        <a href="{% url 'hospitalm' %}"><font color="white">Integrated Medical Facilities Network</font></a>
+                                </p>
+                                <div class="socail_links">
+                                    <ul>
+                                        <li>
+                                            <a href="#">
+                                                <i class="ti-facebook"></i>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="#">
+                                                <i class="ti-twitter-alt"></i>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="#">
+                                                <i class="fa fa-instagram"></i>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="#">
+                                                <i class="fa fa-snapchat"></i>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+    
+                            </div>
+                        </div>
+                        <div class="col-xl-2 offset-xl-1 col-md-6 col-lg-3">
+                            <div class="footer_widget">
+                                <h3 class="footer_title">
+                                        Departments
+                                </h3>
+                                <ul>
+                                    <li><a href="#">Eye Care</a></li>
+                                    <li><a href="#">Skin Care</a></li>
+                                    <li><a href="#">Pathology</a></li>
+                                    <li><a href="#">Medicine</a></li>
+                                    <li><a href="#">Dental</a></li>
+                                </ul>
+    
+                            </div>
+                        </div>
+                        <div class="col-xl-2 col-md-6 col-lg-2">
+                            <div class="footer_widget">
+                                <h3 class="footer_title">
+                                        Useful Links
+                                </h3>
+                                <ul>
+                                    <li><a href="#">About</a></li>
+                                    <li><a href="#">Blog</a></li>
+                                    <li><a href="#">About</a></li>
+                                    <li><a href="#"> Contact</a></li>
+                                    <li><a href="">Community</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6 col-lg-3">
+                            <div class="footer_widget">
+                                <h3 class="footer_title">
+                                        Address
+                                </h3>
+                                <p>
+                                    200, F-block, Green lane India <br>
+                                    +111 222 333 <br>
+                                    medfacilitiesnet@imfn.com
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="copy-right_text">
+                <div class="container">
+                    <div class="footer_border"></div>
+                    <div class="row">
+                        <div class="col-xl-12">
+                            <p class="copy_right text-center">
+                                <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved
+<!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+<!-- footer end  -->
+    <!-- link that opens popup -->
+
+    <!-- form itself end-->
+    <form id="test-form" class="white-popup-block mfp-hide">
+        <div class="popup_box ">
+            <div class="popup_inner">
+                <h3>Make an Appointment</h3>
+                <form action="#">
+                    <div class="row">
+                        <div class="col-xl-6">
+                            <input id="datepicker" placeholder="Pick date">
+                        </div>
+                        <div class="col-xl-6">
+                            <input id="datepicker2" placeholder="Suitable time">
+                        </div>
+                        <div class="col-xl-6">
+                            <select class="form-select wide" id="default-select" class="">
+                                <option data-display="Select Department">Department</option>
+                                <option value="1">Eye Care</option>
+                                <option value="2">Physical Therapy</option>
+                                <option value="3">Dental Care</option>
+                            </select>
+                        </div>
+                        <div class="col-xl-6">
+                            <select class="form-select wide" id="default-select" class="">
+                                <option data-display="Doctors">Doctors</option>
+                                <option value="1">Mirazul Alom</option>
+                                <option value="2">Monzul Alom</option>
+                                <option value="3">Azizul Isalm</option>
+                            </select>
+                        </div>
+                        <div class="col-xl-6">
+                            <input type="text"  placeholder="Name">
+                        </div>
+                        <div class="col-xl-6">
+                            <input type="text"  placeholder="Phone no.">
+                        </div>
+                        <div class="col-xl-12">
+                            <input type="email"  placeholder="Email">
+                        </div>
+                        <div class="col-xl-12">
+                            <button type="submit" class="boxed-btn3">Confirm</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </form>
+    <!-- form itself end -->
+
+    <!-- JS here -->
+    <script src="{% static 'User/js/vendor/jquery-1.12.4.min.js' %}"></script>
+    <script src="{% static 'User/js/vendor/modernizr-3.5.0.min.js' %}"></script>
+    <script src="{% static 'User/js/popper.min.js' %}"></script>
+    <script src="{% static 'User/js/bootstrap.min.js' %}"></script>
+    <script src="{% static 'User/js/owl.carousel.min.js' %}"></script>
+    <script src="{% static 'User/js/isotope.pkgd.min.js' %}"></script>
+    <script src="{% static 'User/js/ajax-form.js' %}"></script>
+    <script src="{% static 'User/js/waypoints.min.js' %}"></script>
+    <script src="{% static 'User/js/jquery.counterup.min.js' %}"></script>
+    <script src="{% static 'User/js/imagesloaded.pkgd.min.js' %}"></script>
+    <script src="{% static 'User/js/scrollIt.js' %}"></script>
+    <script src="{% static 'User/js/jquery.scrollUp.min.js' %}"></script>
+    <script src="{% static 'User/js/wow.min.js' %}"></script>
+    <script src="{% static 'User/js/nice-select.min.js' %}"></script>
+    <script src="{% static 'User/js/jquery.slicknav.min.js' %}"></script>
+    <script src="{% static 'User/js/jquery.magnific-popup.min.js' %}"></script>
+    <script src="{% static 'User/js/plugins.js' %}"></script>
+    <script src="{% static 'User/js/gijgo.min.js' %}"></script>
+    <!--contact js-->
+    <script src="{% static 'User/js/contact.js' %}"></script>
+    <script src="{% static 'User/js/jquery.ajaxchimp.min.js' %}"></script>
+    <script src="{% static 'User/js/jquery.form.js' %}"></script>
+    <script src="{% static 'User/js/jquery.validate.min.js' %}"></script>
+    <script src="{% static 'User/js/mail-script.js' %}"></script>
+
+    <script src="{% static 'User/js/main.js' %}"></script>
+    <script>
+        $('#datepicker').datepicker({
+            iconsLibrary: 'fontawesome',
+            icons: {
+                rightIcon: '<span class="fa fa-caret-down"></span>'
+            }
+        });
+        $('#datepicker2').datepicker({
+            iconsLibrary: 'fontawesome',
+            icons: {
+                rightIcon: '<span class="fa fa-caret-down"></span>'
+            }
+
+        });
+    $(document).ready(function() {
+    $('.js-example-basic-multiple').select2();
+});
+    </script>
+</body>
+
+</html>

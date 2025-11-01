@@ -1,0 +1,54 @@
+{% extends 'hosheader.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>Transfer Patient</title>
+</head>
+<body>
+<hr><br><br><br><center>
+<h1>Search Patient by MR Number</h1><br>
+<form method="get">
+{% csrf_token %}
+{{ search_form }}<br>
+<button type="submit">Search</button><br><br><br>
+</form>
+{% if users %}
+<h2>Search Results:</h2><br>
+<table class="table table-striped">
+<tr>
+<th>Name</th>
+<th>Address</th>
+<th>District</th>
+<th>City</th>
+<th>Contact</th>
+<th>MR Number</th>
+<th>Transfer</th>
+</tr>
+{% for user in users %}
+<tr>
+<td>{{ user.name }}</td>
+<td>{{ user.address }}</td>
+<td>{{ user.district }}</td>
+<td>{{ user.city }}</td>
+<td>{{ user.contact }}</td>
+<td>{{ user.MRnumber }}</td>
+<td><a class="btn btn-primary" href="{% url 'searchhosfn' user.id %}">Transfer</a></td>
+</tr>
+{% endfor %}
+</table><br>
+{% else %}
+{% if search_query %}
+<p>No users found with the MR number: {{ search_query }}</p>
+{% else %}
+<p>Search for patients by their MR Number.</p>
+{% endif %}
+{% endif %}
+</center>
+
+
+<br><br><br><br><br><br><br><br><br><br>
+
+<br><br><br><br><br></body>
+</html>
+{% endblock %}

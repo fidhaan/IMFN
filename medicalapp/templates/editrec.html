@@ -1,0 +1,19 @@
+{% extends 'docheader.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Replace File</title>
+</head>
+<body>
+    <center><br><br><br><br><br><br>
+    <h1>Replace File for Record: {{ record.MRnumber }}</h1>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-success" type="submit">Upload and Replace</button>
+    </form><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+</center>
+</body>
+</html>
+{% endblock %}

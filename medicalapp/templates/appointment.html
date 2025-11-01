@@ -1,0 +1,18 @@
+{% extends 'userheader.html' %}
+{% block content %}
+<html>
+    <title>Book Appointment</title>
+    <body>
+        <center><br><br><br>
+<font size="10"><u>Book Your Appointment</u></font>
+<br><br><br>
+<form method="POST">     
+    {% csrf_token %}
+    {{ form.as_p }}
+    <br>
+<button type="submit">Confirm</a></button>
+</form>
+</center><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+</body>
+</html>
+{% endblock %}

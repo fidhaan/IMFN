@@ -1,0 +1,81 @@
+{% extends 'hosheader.html' %}
+{% block content %}
+<html>
+    <head>
+        <title>Doctor Registration</title>
+    </head>
+    <body><br>
+        <center>
+        <h1><u>Doctor Registration</u></h1><br>
+        {% if form and loginform %}
+        <style>
+          
+          table th, table td {
+            padding: 8px; /* Add some padding within cells for better readability */
+            text-align: left; /* Align text within cells to the left */
+            border-bottom: 1px; /* Optional: Add a subtle bottom border to cells */
+          }
+          table th {
+            font-weight: bold; /* Make labels bold */
+            width: 150px; /* Adjust label column width as needed */
+            padding-right: 10px; /* Add some space between label and value */
+            text-align: left; /* Align labels to the right */
+          }
+          table tr:last-child td {
+            text-align: center;
+          }
+        </style>
+        <div align="center">
+        <table>
+            <form method="post">
+              {% csrf_token %}
+          <tr>
+            <th>Name:</th>
+            <td>{{ form.name }}</td>
+          </tr>
+          <tr>
+            <th>Age:</th>
+            <td>{{ form.age }}</td>
+          </tr>
+          <tr>
+            <th>Gender:</th>
+            <td>{{ form.gender }}</td>
+          </tr>
+          <tr>
+            <th>Specialization:</th>
+            <td>{{ form.specialization }}</td>
+          </tr>
+          <tr>
+            <th>Fee:</th>
+            <td>{{ form.fee }}</td>
+          </tr>
+          <tr>
+            <th>Email:</th>
+            <td>{{ loginform.email }}</td>
+          </tr>
+          <tr>
+            <th>Password:</th>
+            <td>{{ loginform.password }}</td>
+          </tr>
+          <tr><br></tr>
+          <tr>
+            <td colspan="2" style="text-align: center;"><br><button type="submit">Submit</button></td>
+          </tr>
+        </form>
+        </table>
+      </div>
+      {% endif %}
+        <br><br><br><br>
+        {% if messages %}
+        <ul>
+        {% for message in messages %}
+            <li>{{ message }}</li>
+        {% endfor %}
+        </ul>
+        {% else %}
+<li></li>
+        {% endif %}
+    </center>
+</body>
+</html>
+{% endblock %}

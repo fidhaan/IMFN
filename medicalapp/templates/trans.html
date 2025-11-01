@@ -1,0 +1,61 @@
+{% extends 'hosheader.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Transferred Here</title>
+</head>
+<body>
+    <center>
+        <h1>Search Patients That Transferred Here:</h1>
+    
+    <br><br>
+    <form method="get">
+        {{ search_form }}
+        <br><br>
+        <button class="btn btn-primary" type="submit">Search</button>
+        <br><br><br><br>
+    </form>
+
+    {% if query %}
+        <h3>Results for: {{ query }}</h3>
+    
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Address</th>
+                <th>District</th>
+                <th>City</th>
+                <th>Contact</th>
+                <th>MR Number</th>
+                <th>From</th>
+                <th>Record</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for transfer in tr %}
+                <tr>
+                    <td>{{ transfer.patientid.name }}</td>
+                    <td>{{ transfer.patientid.address }}</td>
+                    <td>{{ transfer.patientid.district }}</td>
+                    <td>{{ transfer.patientid.city }}</td>
+                    <td>{{ transfer.patientid.contact }}</td>
+                    <td>{{ transfer.patientid.MRnumber }}</td>
+                    <td>{{ transfer.fromhos.name }}</td>
+                    <td><a href="{% url 'vrec' transfer.patientid.id %}">View record</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            </table>
+            {% else %}
+                <p>No transfers found.</p>
+                {% endif %}
+                <br><br><br>
+    <br><br><br>
+    <br><br><br><br><br><br><br><br><br><br><br>
+</center>
+</body>
+</html>
+{% endblock %}

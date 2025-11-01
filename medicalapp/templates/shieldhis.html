@@ -1,0 +1,45 @@
+{% extends 'hosheader.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Shelter Transfer History</title>
+</head>
+<body>
+    <center>
+        <h1><u>Shelter Transfer History</u></h1><br><br>
+    </center>
+    {% if loc %}
+    <table class="table table-stripped">
+        <tr>
+            <th>Patient Name</th>
+            <th>Patient Address</th>
+            <th>Patient District</th>
+            <th>Patient City</th>
+            <th>Patient Contact</th>
+            <th>Ambulance Driver Name</th>
+            <th>Ambulance No.</th>
+            <th>Category</th>
+            <th>Ambulance Driver Contact</th>
+            <th>Location</th>
+        </tr>
+        {% for a in loc %}
+        <tr>
+            <td>{{ a.pat_id.name }}</td>
+            <td>{{ a.pat_id.address }}</td>
+            <td>{{ a.pat_id.district }}</td>
+            <td>{{ a.pat_id.city }}</td>
+            <td>{{ a.pat_id.contact }}</td>
+            <td>{{ a.amb_login_id.driver_name }}</td>
+            <td>{{ a.amb_login_id.category }}</td>
+            <td>{{ a.amb_login_id.vehicleno }}</td>
+            <td>{{ a.amb_login_id.contact }}</td>
+            <td><a href="https://www.google.com/maps?q={{ a.latitude }},{{ a.longitude }}" target="_blank">View Location on Google Maps</a></td>
+        </tr>
+        {% endfor %}
+    </table><br><br><br>
+    {% endif %}
+    <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+    <br><br><br><br><br></body>
+</html>
+{% endblock %}

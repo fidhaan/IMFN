@@ -1,0 +1,33 @@
+{% extends 'userheader.html' %}
+{% block content %}
+<html>
+<head>
+<title>Prescription</title>
+<style>
+.prescription-box {
+ border: 1px solid #ccc; /* Add a border */
+ padding: 15px; /* Add some padding inside the box */
+ margin-bottom: 20px; /* Add some space below the box */
+ white-space: pre-wrap; /* Preserve line breaks and spacing */
+font-family: monospace; /* Optional: Use a monospace font for better readability of text-based prescriptions */
+ background-color: #f9f9f9; /* Optional: Add a light background color */
+ border-radius: 5px; /* Optional: Add rounded corners */
+}
+</style>
+</head>
+<body>
+
+<h2><u>Prescription</u></h2><br>
+
+{% if appointment.prescription %}
+ <div class="prescription-box">
+ {{ appointment.prescription }}
+ </div>
+ 
+ {% else %}
+<p>No prescription available.</p>
+ {% endif %}
+ <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+</body>
+</html>
+{% endblock %}

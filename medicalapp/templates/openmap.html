@@ -1,0 +1,44 @@
+{% extends 'ambuheader.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Order</title>
+</head>
+<body>
+    <center><h1><u>Patients</u></h1><br>
+        {% if a %}
+        <table class="table table-stripped">
+            <tr>
+                <th>Patient Name</th>
+                <th>Address</th>
+                <th>District</th>
+                <th>City</th>
+                <th>Contact</th>
+                <th>Hospital Name</th>
+                <th>Location</th>
+                <th>Status</th>
+            </tr>
+            {% for data in a %}
+            <tr>
+                    <td>{{data.pat_id.name}}</td>
+                    <td>{{data.pat_id.address}}</td>
+                    <td>{{data.pat_id.district}}</td>
+                    <td>{{data.pat_id.city}}</td>
+                    <td>{{data.pat_id.contact}}</td>
+                    <td>{{data.hos_id.name}}</td>
+                    <td>
+                        <!-- Create a link that will open the location in Google Maps -->
+                        <a href="https://www.google.com/maps?q={{ data.latitude }},{{ data.longitude }}" target="_blank">View Location on Google Maps</a>
+                    </td>
+                    <td><a href="{% url 'busybtnfn' %}" class="btn btn-success">Available</a></td>
+        </tr>
+        {% endfor %}
+        </table>
+        {% endif %}
+
+
+        <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+        <br><br><br><br><br><br></body>
+</html>
+{% endblock %}

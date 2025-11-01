@@ -1,0 +1,64 @@
+{% extends 'userheader.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>Appointments</title>
+</head>
+<body>
+    <br><br>
+    <br><br>
+<h1><u><center>Your Appointments</center></u></h1>
+{% if appointments %}  
+<table class="table table-striped">
+<thead>
+<tr>
+<th style="text-align: center;">Date</th>
+<th style="text-align: center;">Time</th>
+<th style="text-align: center;">Doctor Name</th>
+<th style="text-align: center;">Specialization</th>
+<th style="text-align: center;">Prescription</th>
+<th style="text-align: center;">Status</th>
+<th style="text-align: center;">Contact</th>
+<th style="text-align: center;">Modify</th>
+</tr>
+</thead>
+<tbody>
+{% for appointment in appointments %}  <tr>
+<td style="text-align: center;">{{ appointment.date }}</td>
+<td style="text-align: center;">{{ appointment.time }}</td>
+<td style="text-align: center;">{{ appointment.login_id.name }}</td>
+<td style="text-align: center;">{{ appointment.login_id.specialization }}</td>
+
+
+    {% if appointment.appocancel == 1 %}
+    <td style="text-align: center;">-- --</td>
+    <td style="text-align: center;">Cancelled</td>
+    <td style="text-align: center;">-- --</td>
+    {% else %}
+    <td style="text-align: center;"><a href="{% url 'viewpre' appointment.id %}">View Prescription</a></td>
+    <td style="text-align: center;">Active</td>
+    <td style="text-align: center;"><a href="{{appointment.link}}">Meeting link</a></td>
+    {% endif %}
+<td style="text-align: center;">
+    <form method="POST">
+        {% if appointment.appocancel == 1 %}
+        {% else %}
+        <a class="btn btn-success" href="{% url 'edit_appointment' appointment.id %}">Edit</a>
+        <a class="btn btn-danger" href="{% url 'appocancelfn' appointment.id %}">Cancel Appointment</a>
+        {% endif %}
+
+        
+    </form>
+</td>
+</tr>
+{% endfor %}
+</tbody><br><br><br>
+</table><br><br>
+{% else %}
+<p>You have no appointments scheduled.</p>
+{% endif %}
+<br><br>
+</body>
+</html>
+{% endblock %}

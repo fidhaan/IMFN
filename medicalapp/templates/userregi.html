@@ -1,0 +1,27 @@
+{% extends 'landheader.html' %}
+{% block content %}
+<html>
+    <head>
+        <title>Sign Up</title>
+    </head>
+    <body bgcolor="#00FF00"><br>
+        <center>
+        <h1><u>Signup</u></h1><br>
+        <form method="post">
+           
+            {% csrf_token %}
+            {{ form.as_p }}
+            {{ loginform.as_p }}<br>
+            <button type="submit">Submit</button><br><br><br><br><br><br>
+        </form>
+        {% if messages %}
+        <ul>
+        {% for message in messages %}
+            <li>{{ message }}</li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+    </center>
+</body>
+</html>
+{% endblock %}

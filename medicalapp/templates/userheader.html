@@ -1,0 +1,343 @@
+{% load static %}
+<!doctype html>
+<html class="no-js" lang="zxx">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- <link rel="manifest" href="site.webmanifest"> -->
+    <link rel="shortcut icon" type="image/x-icon" href="{% static 'User/img/favicon.png' %}">
+    <!-- Place favicon.ico in the root directory -->
+
+    <!-- CSS here -->
+    <link rel="stylesheet" href="{% static 'User/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'User/css/owl.carousel.min.css' %}">
+    <link rel="stylesheet" href="{% static 'User/css/magnific-popup.css' %}">
+    <link rel="stylesheet" href="{% static 'User/css/font-awesome.min.css' %}">
+    <link rel="stylesheet" href="{% static 'User/css/themify-icons.css' %}">
+    <link rel="stylesheet" href="{% static 'User/css/nice-select.css' %}">
+    <link rel="stylesheet" href="{% static 'User/css/flaticon.css' %}">
+    <link rel="stylesheet" href="{% static 'User/css/gijgo.css' %}">
+    <link rel="stylesheet" href="{% static 'User/css/animate.css' %}">
+    <link rel="stylesheet" href="{% static 'User/css/slicknav.css' %}">
+    <link rel="stylesheet" href="{% static 'User/css/styles.css' %}">
+    <!-- <link rel="stylesheet" href="css/responsive.css"> -->
+</head>
+
+<body>
+    <!--[if lte IE 9]>
+            <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.</p>
+        <![endif]-->
+
+    <!-- header-start -->
+    <header>
+        <div class="header-area ">
+            <div class="header-top_area" style="background-color: rgb(19, 190, 3);">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-xl-6 col-md-6 ">
+                            <div class="social_media_links">
+                                <a href="#">
+                                    <i class="fa fa-instagram" style="color: white"></i>
+                                </a>
+                                <a href="#">
+                                    <i class="fa fa-facebook" style="color: white"></i>
+                                </a>
+                                <a href="#">
+                                    <i class="fa fa-twitter" style="color: white"></i>
+                                </a>
+                                <a href="#">
+                                    <i class="fa fa-snapchat" style="color: white"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-xl-6 col-md-6">
+                            <div class="short_contact_list">
+                                <ul>
+                                    <li><a href="#" style="color: white"> <i class="fa fa-envelope" style="color: white"></i>medfacilitiesnet@imfn.com</a></li>
+                                    <li><a href="#" style="color: white"> <i class="fa fa-phone" style="color: white"></i>111-222-333</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="sticky-header" class="main-header-area" style="height: 110px;">
+                <div class="container">
+                    
+                    <div class="col-xl-3 col-lg-2">
+                            <div class="logo" style="position: absolute; top: -18px; left: 10px;">
+                                <a href="{% url 'homefn' %}">
+                                    <img src="{% static 'User/img/IMFN Logo.png' %}" height="108" width="250">
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-xl-6 col-lg-7">
+                            <div class="main-menu  d-none d-lg-block">
+                                <nav style="position: absolute; top: 17px; left: 300px;">
+                                    <ul id="navigation" style="width: 100%; display: flex; list-style: none; padding: 0; margin: 0;">
+                                        <li><a class="active" href="{% url 'homefn' %}">Home</a></li>
+                                        <li><a href="">Department</a></li>
+                                        <li><a href="#" style="display: flex; align-items: center; justify-content: center;">blog <i class="ti-angle-down"></i></a>
+                                            <ul class="submenu">
+                                                <li><a href="blog.html">blog</a></li>
+                                                <li><a href="single-blog.html">single-blog</a></li>
+                                            </ul>
+                                        </li>
+                                        <li><a href="{% url 'profilefn' %}">Profile</a></li>
+                                        <li><a href="{% url 'userappointfn' %}">Appointments</a></li>
+                                    <li><a href="#">Xray<i class="ti-angle-down"></i></a>
+                                        <ul class="submenu">
+                                            <li><a href="{% url 'xrayfn' %}">Upload</a></li>
+                                            <li><a href="{% url 'view_xray' %}">View</a></li>
+                                            <li><a href="{% url 'xdeletefn' %}">Delete</a></li>
+                                        </ul>
+                                    </li>
+                                    </ul>
+                                </nav>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-lg-3 d-none d-lg-block" style="text-align: right; position: sticky; top: 17px; left: 1150px;">
+                            <div class="Appointment" style="text-align: right;">
+                                <div class="book_btn d-none d-lg-block" style="text-align: right;">
+                                    <a style="text-align: right; border-color: rgb(19, 190, 3); color: white; background-color: rgb(19, 190, 3); transition: background-color 0.3s ease, -webkit-text-stroke-color 0.1s ease; padding: 10px 20px;" href="{% url 'searchfn' %}" 
+                                       onmouseover="this.style.backgroundColor='rgb(225, 225, 225)'; this.style.color='rgb(19, 190, 3)'; this.style.webkitTextStroke = '0px green';"
+                                       onmouseout="this.style.backgroundColor='rgb(19, 190, 3)'; this.style.color='white'; this.style.webkitTextStroke = '0px black';">Search</a>
+                                </div>
+                                <div class="book_btn d-none d-lg-block" style="text-align: right;">
+                                    <a style="text-align: right; border-color: rgb(19, 190, 3); color: white; background-color: rgb(19, 190, 3); transition: background-color 0.3s ease, -webkit-text-stroke-color 0.1s ease; padding: 10px 20px;" href="{% url 'logoutfn' %}" 
+                                       onmouseover="this.style.backgroundColor='rgb(225, 225, 225)'; this.style.color='rgb(19, 190, 3)'; this.style.webkitTextStroke = '0px green';"
+                                       onmouseout="this.style.backgroundColor='rgb(19, 190, 3)'; this.style.color='white'; this.style.webkitTextStroke = '0px black';">Logout</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="mobile_menu d-block d-lg-none"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+    <!-- header-end -->
+
+
+    <!-- bradcam_area_start  -->
+    <!-- <div class="bradcam_area breadcam_bg bradcam_overlay">
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="bradcam_text">
+                        <h3>About Us</h3>
+                        <p><a href="index.html">Home /</a> About</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> -->
+    <!-- bradcam_area_end  -->
+    {% block content %}
+{% endblock %}
+
+<!-- footer start -->
+<footer class="footer">
+    <div class="footer_top" style="background-color: rgb(30, 0, 166);">
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-4 col-md-6 col-lg-4">
+                    <div class="footer_widget">
+                        <div class="footer_logo">
+                            <a href="{% url 'homefn' %}">
+                                <img src="{% static 'User/img/IMFN Logo.png' %}" alt="">
+                            </a>
+                        </div>
+                        <p>
+                            <a href="{% url 'homefn' %}"><font color="white">Integrated Medical Facilities Network</font></a>
+                        </p>
+                        <div class="socail_links">
+                            <ul>
+                                <li>
+                                    <a href="#">
+                                        <i class="ti-facebook"></i>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#">
+                                        <i class="ti-twitter-alt"></i>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#">
+                                        <i class="fa fa-instagram"></i>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#">
+                                        <i class="fa fa-snapchat"></i>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-xl-2 offset-xl-1 col-md-6 col-lg-3">
+                    <div class="footer_widget">
+                        <h3 class="footer_title">
+                                Departments
+                        </h3>
+                        <ul>
+                            <li><a href="#">Eye Care</a></li>
+                            <li><a href="#">Skin Care</a></li>
+                            <li><a href="#">Pathology</a></li>
+                            <li><a href="#">Medicine</a></li>
+                            <li><a href="#">Dental</a></li>
+                        </ul>
+
+                    </div>
+                </div>
+                <div class="col-xl-2 col-md-6 col-lg-2">
+                    <div class="footer_widget">
+                        <h3 class="footer_title">
+                                Useful Links
+                        </h3>
+                        <ul>
+                            <li><a href="#">About</a></li>
+                            <li><a href="#">Blog</a></li>
+                            <li><a href="#">About</a></li>
+                            <li><a href="#"> Contact</a></li>
+                            <li><a href="{% url 'searchfn' %}"> Appointment</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-md-6 col-lg-3">
+                    <div class="footer_widget">
+                        <h3 class="footer_title">
+                                Address
+                        </h3>
+                        <p>
+                            200, F-block, Green lane India <br>
+                            +111 222 333 <br>
+                            medfacilitiesnet@imfn.com
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="copy-right_text">
+        <div class="container">
+            <div class="footer_border"></div>
+            <div class="row">
+                <div class="col-xl-12">
+                    <p class="copy_right text-center">
+                        <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved
+<!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+<!-- footer end  -->
+<!-- link that opens popup -->
+
+<!-- form itself end-->
+<form id="test-form" class="white-popup-block mfp-hide">
+<div class="popup_box ">
+    <div class="popup_inner">
+        <h3>Make an Appointment</h3>
+        <form action="#">
+            <div class="row">
+                <div class="col-xl-6">
+                    <input id="datepicker" placeholder="Pick date">
+                </div>
+                <div class="col-xl-6">
+                    <input id="datepicker2" placeholder="Suitable time">
+                </div>
+                <div class="col-xl-6">
+                    <select class="form-select wide" id="default-select" class="">
+                        <option data-display="Select Department">Department</option>
+                        <option value="1">Eye Care</option>
+                        <option value="2">Physical Therapy</option>
+                        <option value="3">Dental Care</option>
+                    </select>
+                </div>
+                <div class="col-xl-6">
+                    <select class="form-select wide" id="default-select" class="">
+                        <option data-display="Doctors">Doctors</option>
+                        <option value="1">Mirazul Alom</option>
+                        <option value="2">Monzul Alom</option>
+                        <option value="3">Azizul Isalm</option>
+                    </select>
+                </div>
+                <div class="col-xl-6">
+                    <input type="text"  placeholder="Name">
+                </div>
+                <div class="col-xl-6">
+                    <input type="text"  placeholder="Phone no.">
+                </div>
+                <div class="col-xl-12">
+                    <input type="email"  placeholder="Email">
+                </div>
+                <div class="col-xl-12">
+                    <button type="submit" class="boxed-btn3">Confirm</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+</form>
+<!-- form itself end -->
+
+<!-- JS here -->
+<script src="{% static 'User/js/vendor/jquery-1.12.4.min.js' %}"></script>
+<script src="{% static 'User/js/vendor/modernizr-3.5.0.min.js' %}"></script>
+<script src="{% static 'User/js/popper.min.js' %}"></script>
+<script src="{% static 'User/js/bootstrap.min.js' %}"></script>
+<script src="{% static 'User/js/owl.carousel.min.js' %}"></script>
+<script src="{% static 'User/js/isotope.pkgd.min.js' %}"></script>
+<script src="{% static 'User/js/ajax-form.js' %}"></script>
+<script src="{% static 'User/js/waypoints.min.js' %}"></script>
+<script src="{% static 'User/js/jquery.counterup.min.js' %}"></script>
+<script src="{% static 'User/js/imagesloaded.pkgd.min.js' %}"></script>
+<script src="{% static 'User/js/scrollIt.js' %}"></script>
+<script src="{% static 'User/js/jquery.scrollUp.min.js' %}"></script>
+<script src="{% static 'User/js/wow.min.js' %}"></script>
+<script src="{% static 'User/js/nice-select.min.js' %}"></script>
+<script src="{% static 'User/js/jquery.slicknav.min.js' %}"></script>
+<script src="{% static 'User/js/jquery.magnific-popup.min.js' %}"></script>
+<script src="{% static 'User/js/plugins.js' %}"></script>
+<script src="{% static 'User/js/gijgo.min.js' %}"></script>
+<!--contact js-->
+<script src="{% static 'User/js/contact.js' %}"></script>
+<script src="{% static 'User/js/jquery.ajaxchimp.min.js' %}"></script>
+<script src="{% static 'User/js/jquery.form.js' %}"></script>
+<script src="{% static 'User/js/jquery.validate.min.js' %}"></script>
+<script src="{% static 'User/js/mail-script.js' %}"></script>
+
+<script src="{% static 'User/js/main.js' %}"></script>
+<script>
+$('#datepicker').datepicker({
+    iconsLibrary: 'fontawesome',
+    icons: {
+        rightIcon: '<span class="fa fa-caret-down"></span>'
+    }
+});
+$('#datepicker2').datepicker({
+    iconsLibrary: 'fontawesome',
+    icons: {
+        rightIcon: '<span class="fa fa-caret-down"></span>'
+    }
+
+});
+$(document).ready(function() {
+$('.js-example-basic-multiple').select2();
+});
+</script>
+</body>
+
+</html>

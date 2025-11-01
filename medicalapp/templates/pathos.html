@@ -1,0 +1,56 @@
+{% extends 'hosheader.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title><u>Patient Data</u></title>
+</head>
+<body><center><br>
+    <h1>Patient Data</h1><br><br>
+    {% if patients %}
+    <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Patient Name</th>
+                    <th>MR Number</th>
+                    <th>Appointment Taken Date</th>
+                    <th>Appointment Date</th>
+                    <th>Appointment Time</th>
+                    <th>Doctor Name</th>
+                    <th>Specialization</th>
+                    <th>Prescription</th>
+                    <th>Payment Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for patient in patients %}
+                    <tr>
+                        <td>{{ patient.user_id.name }}</td>
+                        <td>{{ patient.user_id.MRnumber }}</td>
+                        <td>{{ patient.current_date }}</td>
+                        <td>{{ patient.date }}</td>
+                        <td>{{ patient.time }}</td>
+                        <td>{{ patient.login_id.name }}</td>
+                        <td>{{ patient.login_id.specialization }}</td>
+                        <td>{{ patient.prescription }}</td>
+                        <td>
+                            {% if patient.paystatus == 1 %}
+                                Paid
+                            {% else %}
+                                Not Paid
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+            
+        </table><br><br><br>
+    {% else %}
+        <p>No appointments found.</p>
+    {% endif %}
+</center>
+
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+<br></body>
+</html>
+{% endblock %}

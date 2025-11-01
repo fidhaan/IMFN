@@ -1,0 +1,122 @@
+{% extends 'hosheader.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ambulances</title>
+</head>
+<body>
+    <center>
+        <h1><u>Ambulances</u></h1><br><br><br>
+        {% if ambu %}
+        <table class="table table-stripped">
+            <tr>
+                <th>Driver Name</th>
+                <th>Contact</th>
+                <th>Vehicle No.</th>
+                <th>Category</th>
+                <th>Status</th>
+                <th>Transfer</th>
+            </tr>
+            {% for amboo in ambu %}
+            <tr>
+                <td>{{ amboo.driver_name }}</td>
+                <td>{{ amboo.contact }}</td>
+                <td>{{ amboo.vehicleno }}</td>
+                <td>{{ amboo.category }}</td>
+                
+                    {% if amboo.status == 0 %}
+                    <td>Available</td>
+                    {% else %}
+                    <td>Not Available</td>
+                    {% endif %}
+                <td><a href="#" onclick="openMapModal({{ amboo.id }}, {{ user.id }})" class="btn btn-primary">Transfer</a></td>
+            </tr>
+            {% endfor %}
+        </table><br><br><br><br><br><br> <!-- Modal for Map -->
+        <div id="mapModal" style="display: none;">
+            <div id="map" style="width: 500px; height: 400px;"></div>
+            <br><button onclick="saveLocation()">Confirm Location</button>
+        </div>
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    
+    </center>
+    
+    <script type="text/javascript">
+        var selectedLocation = null;
+    
+        function openMapModal(ambid,patid) {
+        // Show the map modal
+        document.getElementById('mapModal').style.display = 'block';
+        window.selectedAmbulanceId = ambid;
+        window.selectedPatientId = patid;
+    
+        // Initialize the map (if not already initialized)
+        if (typeof L !== 'undefined') {
+            initMap();
+        }
+    }
+    
+    var selectedLocation = null;
+    
+    function initMap() {
+        var defaultLocation = [51.505, -0.09];  // Default coordinates (for example, London)
+    
+        // Create the map
+        var map = L.map('map').setView(defaultLocation, 13);
+    
+        // Add OpenStreetMap tiles
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(map);
+    
+        // Add a marker and listen for click events
+        var marker = L.marker(defaultLocation).addTo(map);
+    
+        map.on('click', function(e) {
+            marker.setLatLng(e.latlng);
+            selectedLocation = e.latlng;
+        });
+    }
+    
+    function saveLocation() {
+        if (!selectedLocation) {
+            alert("Please select a location on the map.");
+            return;
+        }
+    
+        // Send the selected location (latitude, longitude) to the server
+        fetch('/save_location/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': '{{ csrf_token }}'
+            },
+            body: JSON.stringify({
+                latitude: selectedLocation.lat,
+                longitude: selectedLocation.lng,
+                patid: window.selectedPatientId,  // Use the patient ID
+                ambid: window.selectedAmbulanceId
+            })
+        }).then(response => {
+            if (response.ok) {
+                alert("Location saved successfully.");
+                // Close the modal and reload the page
+                document.getElementById('mapModal').style.display = 'none';
+                location.reload();
+            } else {
+                alert("Failed to save location.");
+            }
+        });
+    }
+    
+    </script>
+    
+        {% endif %}
+    </center>
+    <br>
+    <br>
+</body>
+</html>
+{% endblock %}

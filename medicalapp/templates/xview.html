@@ -1,0 +1,25 @@
+{% extends 'userheader.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>X-ray View</title>
+</head>
+<body>
+    <center>
+        <h1><u>X-rays</u></h1>
+        <br><br>
+   <table>
+    <tr>
+
+    </tr>
+    {% for s in x %}
+    <tr>
+        <td><br><br><br><br>X-ray<br><br><img src="{{ s.xray.url }}" width="400px" height="400px"></td>
+    </tr>
+    {% endfor %}
+   </table><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+</center>
+</body>
+</html>
+{% endblock %}

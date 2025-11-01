@@ -1,0 +1,18 @@
+{% extends 'userheader.html' %}
+{% block content %}
+<html>
+    <title>Profile</title>
+    <body>
+<center><br>
+    <h1 style="color: rgb(0, 0, 0);"><b><u>Profile</u></b></h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        {{ loginform.as_p }}
+    <button type="submit">Update</button>
+    </form>
+    <br><br><br><br><br><br>
+</center>
+    </body>
+</html>
+{% endblock %}

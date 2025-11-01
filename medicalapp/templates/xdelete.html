@@ -1,0 +1,32 @@
+{% extends 'userheader.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>X-ray Delete</title>
+</head>
+<body>
+    <center>
+        <h1><u>X-rays</u></h1>
+        <br><br>
+        <style>
+            .center-align {
+              text-align: center;
+            }
+          </style>
+   <table class="table table-stripped">
+    <tr>
+        <th>Xray</th>
+<th class="center-align">Delete</th>
+    </tr>
+    {% for s in xray %}
+    <tr>
+        <td>X-ray<br><br><img src="{{ s.xray.url }}" width="400px" height="400px"></td>
+        <td class="center-align"><a href="{% url 'xdelfn' s.id %}" class="btn btn-danger">Delete</a></td>
+    </tr>
+    {% endfor %}
+</table><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+</center>
+</body>
+</html>
+{% endblock %}

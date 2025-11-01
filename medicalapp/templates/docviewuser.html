@@ -1,0 +1,104 @@
+{% extends 'docheader.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patient Records</title>
+    <style>
+        .table-container {
+            overflow-x: auto; /* Enable horizontal scrolling for smaller screens */
+        }
+
+        .table {
+            width: 100%; /* Make the table take full width of its container */
+            border-collapse: collapse; /* Collapse borders for a cleaner look */
+        }
+
+        .table th, .table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+            white-space: nowrap; /* Prevent text from wrapping and making columns wider */
+        }
+
+        .table th {
+            background-color: #f2f2f2;
+        }
+
+        /* Adjust individual column widths if needed */
+        /* Example: */
+        /* .table th:nth-child(1), .table td:nth-child(1) { width: 10%; } /* Name */
+        /* .table th:nth-child(7), .table td:nth-child(7) { width: 10%; } /* MR Number */
+        /* Add more column width adjustments as necessary */
+    </style>
+</head>
+<body>
+    <center><br><br>
+        <h2><u>Patient Record Upload: </u></h2><br>
+        <form method="get">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <br><button type="submit">Search</button>
+        </form>
+        {% if users_with_appointments %}
+            <br><br><br>
+            <div class="table-container">
+                <table class="table table-striped">
+                    <tr>
+                        <th>Name</th>
+                        <th>Address</th>
+                        <th>District</th>
+                        <th>City</th>
+                        <th>Contact</th>
+                        <th>MR Number</th>
+                        <th>Appointment Taken Date</th>
+                        <th>Appointment Date</th>
+                        <th>Appointment Time</th>
+                        <th>Prescription</th>
+                        <th>Medical Record</th>
+                        <th>View Record</th>
+                        <th>Edit Record</th>
+                        <th>Record Last Uploaded On:</th>
+                    </tr>
+
+                    {% for user_data in users_with_appointments %}
+                            {% for appointment in user_data.appointments %}
+                                <tr>
+                                    <td>{{ user_data.user.name }}</td>
+                                    <td>{{ user_data.user.address }}</td>
+                                    <td>{{ user_data.user.district }}</td>
+                                    <td>{{ user_data.user.city }}</td>
+                                    <td>{{ user_data.user.contact }}</td>
+                                    <td>{{ user_data.user.MRnumber }}</td>
+                                    <td>{{ appointment.current_date }}</td>
+                                    <td>{{ appointment.date }}</td>
+                                    <td>{{ appointment.time }}</td>
+                                    <td>{{ appointment.prescription }}</td>
+                                    <td><a class="btn btn-success" href="{% url 'upload_file' user_data.user.id %}">Upload</a></td>
+                                    {% if user_data.records %}
+                                        <td><a class="btn btn-primary" href="{% url 'view_record' user_data.user.id %}" target="_blank">View Record</a></td>
+                                        <td><a class="btn btn-primary" href="{% url 'editrecfn' user_data.user.id %}">Edit</a></td>
+                                        {% for records in user_data.records %}
+                                            <td>{{ records.current_date }}</td>
+                                        {% endfor %}
+                                    {% else %}
+                                        <td>Record Not Uploaded</td>
+                                        <td>Record Not Uploaded</td>
+                                        <td>Record Not Uploaded</td>
+                                    {% endif %}
+                                </tr>
+                            {% endfor %}
+                    {% empty %}
+                        <p>No patients found with appointments for this doctor based on your search.</p>
+                    {% endfor %}
+
+                </table>
+            </div>
+            <br><br><br>
+        {% else %}
+            <br><br><p class="no-results">No results found.</p><br>
+        {% endif %}<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+    </center>
+</body>
+</html>
+{% endblock %}

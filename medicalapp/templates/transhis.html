@@ -1,0 +1,45 @@
+{% extends 'hosheader.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Transfer History</title>
+</head>
+<body>
+    <center>
+    <u><h1>Transfer History</h1></u>
+</center>
+    <br>
+    {% if tr %}
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Address</th>
+                <th>District</th>
+                <th>City</th>
+                <th>Contact</th>
+                <th>From</th>
+                <th>To</th>
+                </tr>
+        </thead>
+        <tbody>
+            {% for d in tr %}
+            <tr>
+                <td>{{ d.patientid.name }}</td>
+                <td>{{ d.patientid.address }}</td>
+                <td>{{ d.patientid.district }}</td>
+                <td>{{ d.patientid.city }}</td>
+                <td>{{ d.patientid.contact }}</td>
+                <td>{{ d.fromhos.name }}</td>
+                <td>{{ d.tohos.name }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table><br><br><br>
+    {% endif %}
+
+    <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+    <br><br><br><br><br></body>
+</html>
+{% endblock %}

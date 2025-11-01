@@ -1,0 +1,36 @@
+{% extends 'hosheader.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Ambulances</title>
+</head>
+<body>
+    <center>
+        <h1><u>Ambulances</u></h1><br><br><br>
+        {% if ambu %}
+        <table class="table table-stripped">
+            <tr>
+                <th>Driver Name</th>
+                <th>Contact</th>
+                <th>Vehicle No.</th>
+                <th>Category</th>
+                
+            </tr>
+            {% for amboo in ambu %}
+            <tr>
+                <td>{{ amboo.driver_name }}</td>
+                <td>{{ amboo.contact }}</td>
+                <td>{{ amboo.vehicleno }}</td>
+                <td>{{ amboo.category }}</td>
+            </tr>
+            {% endfor %}
+        </table><br><br><br><br><br><br>
+        {% endif %}
+    </center>
+
+
+    <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+    <br><br><br><br></body>
+</html>
+{% endblock %}

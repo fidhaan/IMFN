@@ -1,0 +1,12 @@
+<html>
+<body>
+ <h1>Confirm Delete</h1>
+
+<p>Are you sure you want to delete the appointment on {{ appointment.date }} at {{ appointment.time }} with Dr. {{ appointment.doctor_login.doctor.name }}?</p>
+
+<form method="post">
+    {% csrf_token %}  <button type="submit">Yes, Delete</button>
+    <a href="{% url 'userappointfn' %}">No, Go Back</a>
+</form>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{% extends 'docheader.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Prescription</title>
+</head>
+<body><center><br>
+    &nbsp;<h2>Add Prescription</h2><br>
+    <form method="POST">
+        {% csrf_token %}    
+        {{ form.as_p }}
+        <button class="btn btn-primary" type="submit">Submit</button>
+    </form><br><br><br><br><br><br>
+<br></center>
+</body>
+</html>
+{% endblock %}
