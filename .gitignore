@@ -26,9 +26,9 @@
 # ----------------------------------------------------------------------
 /dist/
 /build/
-/target/      # Common for Java/Maven/Gradle
-/out/         # Common for many compiled projects
-/coverage/    # Test coverage reports
+/target/      # Common for Java/Maven/Gradle
+/out/         # Common for many compiled projects
+/coverage/    # Test coverage reports
 
 # ----------------------------------------------------------------------
 # 3. Environment and Secrets
@@ -39,6 +39,9 @@
 .env.*.local
 secrets.json
 config.json
+# Django Project Settings (contains SECRET_KEY and DB credentials)
+**/settings.py
+**/local_settings.py
 
 # ----------------------------------------------------------------------
 # 4. IDE and Editor Files
